@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Movie {
+    int id;
+    string title;
+    string genre;
+    float rating;
+};
+
+int main() {
+    Movie movies[15] = {
+    {101, "Inception", "Sci-Fi", 4.8},
+    {102, "Titanic", "Romance", 4.5},
+    {103, "Avengers", "Action", 4.7},
+    {104, "The Notebook", "Romance", 5.0},
+    {105, "Interstellar", "Sci-Fi", 4.6},
+    {106, "The Dark Knight", "Action", 4.9},
+    {107, "Forrest Gump", "Drama", 4.8},
+    {108, "Joker", "Thriller", 4.7},
+    {109, "Frozen", "Animation", 4.3},
+    {110, "The Conjuring", "Horror", 4.4},
+    {111, "Parasite", "Thriller", 4.9},
+    {112, "Spider-Man: No Way Home", "Action", 4.8},
+    {113, "La La Land", "Romance", 4.6},
+    {114, "Guardians of the Galaxy", "Sci-Fi", 4.5},
+    {115, "The Lion King", "Animation", 4.7}
+};
+    int choice;
+    string gen;
+    cout << "  MOVIE RECOMMENDATION SYSTEM \n";
+    while (true) {
+        cout << "\n1. Show all movies";
+        cout << "\n2. Show top-rated movies";
+        cout << "\n3. Recommend by genre";
+        cout << "\n4. Exit";
+        cout << "\n\nEnter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "\n--- All Movies ---\n";
+            for (int i = 0; i < 15; i++) {
+                cout << movies[i].id << " | " << movies[i].title 
+                     << " | " << movies[i].genre 
+                     << " | Rating: " << movies[i].rating << endl;
+            }
+        }
+
+        else if (choice == 2) {
+            cout << "\n--- Top Rated Movies (Rating >= 4.7) ---\n";
+            for (int i = 0; i < 15; i++) {
+                if (movies[i].rating >= 4.7) {
+                    cout << movies[i].title << " | " << movies[i].genre 
+                         << " | Rating: " << movies[i].rating << endl;
+                }
+            }
+        }
+
+        else if (choice == 3) {
+            cout << "\nEnter genre (Sci-Fi / Romance / Action): ";
+            cin >> gen;
+            cout << "\n--- Recommended Movies in " << gen << " ---\n";
+            bool found = false;
+            for (int i = 0; i < 15; i++) {
+                if (movies[i].genre == gen) {
+                    cout << movies[i].title << " | Rating: " << movies[i].rating << endl;
+                    found = true;
+                }
+            }
+            if (!found)
+                cout << "No movies found for this genre.\n";
+        }
+
+        else if (choice == 4) {
+            cout << "\nThank you for using the system!\n";
+            break;
+        }
+
+        else {
+            cout << "\nInvalid choice. Try again!\n";
+        }
+    }
+
+    return 0;
+}
